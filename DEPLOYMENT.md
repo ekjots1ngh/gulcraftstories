@@ -57,7 +57,7 @@ Stripe Dashboard → make sure the **Test mode** toggle is ON →
 
 With the `sk_test_…` key deployed:
 
-1. Open your `*.vercel.app` site → add a piece to the cart → **Checkout**.
+1. Open your `*.vercel.app` site → open a piece → **Buy this piece**.
 2. You'll land on **Stripe's hosted checkout**. Pay with a **test card**:
    - Card: `4242 4242 4242 4242`
    - Expiry: any future date · CVC: any 3 digits · any name/postcode
@@ -78,22 +78,21 @@ over £75" line.
 
 ---
 
-## 3. Connect a custom domain (after you've bought one)
+## 3. Connect gulcraftstories.com and gulcraftstories.co.uk
 
-You can buy a domain from any registrar (Namecheap, GoDaddy, Cloudflare, etc.).
+**On Vercel:** the project, **Settings, then Domains, then Add Existing**.
+1. Add `gulcraftstories.com`. This is the main address.
+2. Add `www.gulcraftstories.com` and set it to redirect to `gulcraftstories.com`.
+3. Add `gulcraftstories.co.uk` (and its `www`) and set them to redirect to
+   `gulcraftstories.com`.
 
-**On Vercel:** Project → **Settings → Domains** → enter your domain (e.g.
-`gulcraftstories.com`) → **Add**. Vercel shows the DNS records to set. Two options:
+**Where the domains were bought:** open each domain's DNS settings and add the
+records Vercel shows beside it: an **A** record for the bare domain and a
+**CNAME** for `www`. Copy the values from Vercel's own screen, they differ
+between projects. Remove any old A or AAAA records on the bare domain first.
+Leave MX and TXT records alone if the domain has email.
 
-- **Easiest (recommended):** at your registrar, set the domain's **nameservers** to
-  Vercel's (shown in the dashboard). Vercel then manages DNS and SSL automatically.
-- **Or keep your DNS** and add the records Vercel shows, typically:
-  - Apex `gulcraftstories.com` → **A record** → `76.76.21.21`
-  - `www` → **CNAME** → `cname.vercel-dns.com`
-
-DNS can take from minutes up to ~48h. Vercel issues the HTTPS (SSL) certificate
-automatically once it resolves. Set `www` to **redirect** to the apex (or vice
-versa) in the Domains panel.
+Vercel turns on HTTPS by itself once each domain shows as valid.
 
 **After the domain is live:**
 1. Add env var `NEXT_PUBLIC_SITE_URL = https://gulcraftstories.com` (Production) and
@@ -125,8 +124,8 @@ Only needed if you want automatic order notifications / records:
 
 ## 5. Continuous deploys
 
-Once connected, every push to `main` auto-deploys to production, and every PR gets a
-preview URL. No manual steps after the first setup.
+Once connected, every push to `claude/funny-wozniak-M7VpJ` (the live branch, not `main`)
+auto-deploys to production, and every other branch gets a preview URL. No manual steps after the first setup.
 
 ---
 
