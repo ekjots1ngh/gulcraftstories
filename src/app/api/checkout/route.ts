@@ -1,16 +1,19 @@
 import { NextResponse, type NextRequest } from "next/server";
 import type Stripe from "stripe";
 import { getStripe } from "@/lib/stripe";
-import { products, isOneOfOne } from "@/lib/catalogue";
-import { getUnavailableSlugs } from "@/lib/sold";
+import { products } from "@/lib/catalogue";
+import { saleKey } from "@/lib/options";
+import { getUnavailable, lostTheRace } from "@/lib/sold";
+import { refreshSoldPages } from "@/lib/refresh-sold";
 
 /**
  * POST /api/checkout
- * Body: { items: { slug: string; quantity: number }[] }
+ * Body: { items: { slug: string; option?: string }[] }
+ * `option` says which one, for a listing that shows several (see options.ts).
  *
  * Creates a Stripe hosted Checkout Session and returns its URL. Prices are
- * looked up from our own product data, the client only sends slugs + quantity,
- * so it can never set its own price. We never see or store card details; Stripe
+ * looked up from our own product data, the client only says which pieces,
+ * so it can never set its own price or a quantity: every piece exists once. We never see or store card details; Stripe
  * collects payment on its hosted page.
  */
 
@@ -94,6 +97,11 @@ function shippingOptions(
   ];
 }
 
+const goneMessage = (names: string[]) =>
+  names.length > 1
+    ? `Sorry, these have just been sold, or someone else is paying for them right now: ${names.join("; ")}. Each one is made once.`
+    : `Sorry, ${names[0] ? `"${names[0]}"` : "this piece"} has just been sold, or someone else is paying for it right now. Each one is made once.`;
+
 export async function POST(req: NextRequest) {
   const stripe = getStripe();
   if (!stripe) {
@@ -109,57 +117,59 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Nothing to buy." }, { status: 400 });
   }
 
-  // Pieces already sold, or held in someone else's open checkout right now.
-  // Every piece is one of one, so these can never enter a new payment.
-  const unavailable = await getUnavailableSlugs();
-
   const line_items: Stripe.Checkout.SessionCreateParams.LineItem[] = [];
-  const seen = new Set<string>();
+  const keys: string[] = [];
+  const gone: string[] = [];
+  let backTo = "";
   let subtotalPence = 0;
-  let blocked = false;
-  for (const raw of items) {
-    const slug = String((raw as { slug?: unknown })?.slug ?? "");
-    const product = products.find((p) => p.slug === slug);
-    if (!product || seen.has(slug)) continue;
-    // Skip anything sold (static), or, for one-of-one pieces, anything sold or
-    // reserved according to Stripe. Small-batch pieces stay buyable, she can
-    // always make more.
-    if (product.status === "sold" || (isOneOfOne(product) && unavailable.has(slug))) {
-      blocked = true;
-      continue;
-    }
-    seen.add(slug);
-    const unitPence = Math.round(product.price * 100);
-    subtotalPence += unitPence;
 
-    line_items.push({
-      quantity: 1, // one of one
-      // Collection pieces (magnets, clips, charms, ornaments, rings) exist in small numbers, so
-      // the buyer picks how many on Stripe's page. One-of-one pieces cannot.
-      ...(isOneOfOne(product)
-        ? {}
-        : { adjustable_quantity: { enabled: true, minimum: 1, maximum: 12 } }),
-      price_data: {
-        currency: product.currency.toLowerCase(),
-        unit_amount: unitPence,
-        product_data: {
-          name: product.name,
-          description: product.description.slice(0, 300),
-          metadata: { slug: product.slug },
+  try {
+    // Sold already, or in someone else's open checkout right now.
+    const unavailable = await getUnavailable(stripe);
+
+    for (const raw of items) {
+      const slug = String((raw as { slug?: unknown })?.slug ?? "");
+      const product = products.find((p) => p.slug === slug);
+      if (!product) return NextResponse.json({ error: "This piece is not available to buy." }, { status: 409 });
+
+      const option = product.options?.find((o) => o.key === (raw as { option?: unknown })?.option);
+      if (product.options && !option) {
+        return NextResponse.json({ error: "Please choose which one you would like." }, { status: 400 });
+      }
+
+      const key = saleKey(slug, option?.key);
+      if (keys.includes(key)) continue;
+      if (product.status === "sold" || option?.sold || unavailable.has(key)) {
+        gone.push(option?.label ?? product.name);
+        continue;
+      }
+
+      keys.push(key);
+      backTo ||= slug;
+      const unitPence = Math.round(product.price * 100);
+      subtotalPence += unitPence;
+      line_items.push({
+        quantity: 1, // made once
+        price_data: {
+          currency: product.currency.toLowerCase(),
+          unit_amount: unitPence,
+          product_data: {
+            name: option ? `${product.name}: ${option.label}` : product.name,
+            description: product.description.slice(0, 300),
+            metadata: { slug: key },
+          },
         },
-      },
-    });
+      });
+    }
+  } catch (err) {
+    console.error("Stripe availability check failed:", err);
+    return NextResponse.json({ error: "We couldn't start checkout. Please try again." }, { status: 500 });
   }
 
-  if (line_items.length === 0) {
-    return NextResponse.json(
-      {
-        error: blocked
-          ? "Sorry, this piece has just been sold, or someone else is paying for it right now. Each one is made once."
-          : "This piece is not available to buy.",
-      },
-      { status: 409 },
-    );
+  // If anything they chose has gone, say so rather than quietly charge for the rest.
+  if (gone.length > 0) {
+    refreshSoldPages(); // the page they came from was out of date
+    return NextResponse.json({ error: goneMessage(gone) }, { status: 409 });
   }
 
   const origin =
@@ -173,7 +183,7 @@ export async function POST(req: NextRequest) {
       line_items,
       success_url: `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
       // There is no basket: leaving Stripe returns the buyer to the piece.
-      cancel_url: `${origin}/shop/${Array.from(seen)[0]}?checkout=cancelled`,
+      cancel_url: `${origin}/shop/${backTo}?checkout=cancelled`,
       billing_address_collection: "auto",
       shipping_address_collection: { allowed_countries: SHIPPING_COUNTRIES },
       shipping_options: shippingOptions(subtotalPence),
@@ -181,12 +191,12 @@ export async function POST(req: NextRequest) {
       // Attach each sale to a Stripe Customer so the buyer gets a receipt and
       // their purchase is on record (the basis for "order history" later).
       customer_creation: "always",
-      // Let the buyer leave a note (e.g. Posy Clip colours, gift message)
-      // right on Stripe's payment page; it lands on the order in the dashboard.
+      // Let the buyer leave a gift note right on Stripe's payment page; it
+      // lands on the order in the dashboard.
       custom_fields: [
         {
           key: "order_note",
-          label: { type: "custom", custom: "Which one (as listed), colour choice or gift note" },
+          label: { type: "custom", custom: "Gift note, or anything we should know" },
           type: "text",
           optional: true,
         },
@@ -194,9 +204,14 @@ export async function POST(req: NextRequest) {
       // Stamp the pieces onto the session so we can read sold/reserved state
       // back from Stripe (see src/lib/sold.ts). The 30-minute expiry means an
       // abandoned checkout releases its reservation rather than locking a piece.
-      metadata: { slugs: Array.from(seen).join(",") },
+      metadata: { slugs: keys.join(",") },
       expires_at: Math.floor(Date.now() / 1000) + 30 * 60,
     });
+
+    if (await lostTheRace(stripe, session, keys)) {
+      await stripe.checkout.sessions.expire(session.id);
+      return NextResponse.json({ error: goneMessage([]) }, { status: 409 });
+    }
 
     return NextResponse.json({ url: session.url });
   } catch (err) {

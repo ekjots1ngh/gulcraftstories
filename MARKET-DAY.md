@@ -26,7 +26,9 @@ Nothing to do. Stripe tells the site, and within a minute the piece shows
 5. A few lines below the name is `sold: false,`. Change `false` to `true`.
    Touch nothing else.
 6. Tap **Commit changes**, write "Bazaar Song sold" as the message, and
-   commit to the **main** branch.
+   commit to the branch GitHub already has selected
+   (`claude/funny-wozniak-M7VpJ`). That is the one the live site is built from;
+   a change made on `main` does not reach the website.
 7. Wait two to three minutes. The site rebuilds itself and the piece shows
    "Sold".
 
@@ -41,9 +43,13 @@ git push
 ```
 To undo a mistake: `npm run unsold bazaar-song`, then commit and push.
 
-Pieces that come in small numbers (magnets, clips, charms, ornaments, rings)
-are never marked sold automatically by a website sale, because there may be
-more. Mark them sold by hand when the last one goes.
+### Clips, clay charms and rings
+Three pages show several items in one photo: Posy Page Clips, Mela Clay Charms
+and Seed Bead Rings. Each clip, charm and ring is listed and sold on its own,
+and a website sale marks that one sold by itself. If one sells at the stall,
+follow the same steps but open `src/lib/options.ts` instead, find the item by
+its colours, and change its `sold: false` to `sold: true`. From a computer:
+`npm run sold posy-page-clips/rose-and-leaf`.
 
 ---
 

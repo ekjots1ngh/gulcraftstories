@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ProductGallery } from "@/components/ProductGallery";
 import { ProductCard } from "@/components/ProductCard";
 import { BuyLink, CancelledNote } from "@/components/BuyLink";
+import { BuyChoice } from "@/components/BuyChoice";
 import { FadeIn } from "@/components/FadeIn";
 import {
   products,
@@ -11,7 +12,8 @@ import {
   getRelated,
   typeName,
   formatMoney,
-  isOneOfOne,
+  priceLabel,
+  withSales,
   getCollectionSiblings,
   getProducts,
   gridOrder,
@@ -56,29 +58,22 @@ export default async function ProductPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = getProduct(slug);
-  if (!product) notFound();
+  const found = getProduct(slug);
+  if (!found) notFound();
 
-  const oneOfOne = isOneOfOne(product);
   const soldSlugs = await getSoldSlugs();
-  // Collection pieces are never auto-marked sold, she can make more.
-  const sold = product.status === "sold" || (oneOfOne && soldSlugs.includes(product.slug));
-  const related = getRelated(product.slug).map((p) =>
-    isOneOfOne(p) && soldSlugs.includes(p.slug) ? { ...p, status: "sold" as const } : p,
-  );
+  const [product] = withSales([found], soldSlugs);
+  const sold = product.status === "sold";
+  const related = withSales(getRelated(product.slug), soldSlugs);
   const siblings = getCollectionSiblings(product.slug);
   // Walk the category in the same order as its grid: previous and next piece.
-  const inCategory = gridOrder(
-    getProducts({ type: product.type }).map((p) =>
-      isOneOfOne(p) && soldSlugs.includes(p.slug) ? { ...p, status: "sold" as const } : p,
-    ),
-  );
+  const inCategory = gridOrder(withSales(getProducts({ type: product.type }), soldSlugs));
   const at = inCategory.findIndex((p) => p.slug === product.slug);
   const previous = at > 0 ? inCategory[at - 1] : undefined;
   const next = at >= 0 && at < inCategory.length - 1 ? inCategory[at + 1] : undefined;
   const paragraphs = product.description.split(/\n+/).map((s) => s.trim()).filter(Boolean);
   const price = formatMoney(product.price);
-  const offers = offersFor(product.slug);
+  const offers = offersFor(product.slug, withSales(products, soldSlugs));
 
   const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://gulcraftstories.com";
   const productLd = {
@@ -128,7 +123,7 @@ export default async function ProductPage({
             {product.name}
             {sold && <span className="text-clay"> Sold</span>}
           </h1>
-          {!sold && <p className="t-small text-ink-soft">{price}</p>}
+          {!sold && <p className="t-small text-ink-soft">{priceLabel(product)}</p>}
           <p className="t-small text-ink-soft">{product.materialsList.join(", ")}</p>
 
           <div className="t-story mt-2 flex max-w-[620px] flex-col gap-4">
@@ -140,9 +135,9 @@ export default async function ProductPage({
           <p className="t-small text-ink-soft">
             {sold
               ? "This piece has found its home. It is not made again."
-              : oneOfOne
-                ? "Made once. When it is sold it is not made again."
-                : "Made in small numbers by hand, so each one differs a little."}
+              : product.options
+                ? "Each one was made once. When it is sold it is not made again."
+                : "Made once. When it is sold it is not made again."}
           </p>
 
           {product.collection && siblings.length > 0 && (
@@ -162,7 +157,11 @@ export default async function ProductPage({
           {!sold && (
             <div className="mt-6 flex flex-col gap-3">
               <CancelledNote />
-              <BuyLink slug={product.slug} label={oneOfOne ? `Buy this piece, ${price}` : `Buy, ${price} each`} />
+              {product.options ? (
+                <BuyChoice slug={product.slug} price={product.price} options={product.options} />
+              ) : (
+                <BuyLink items={[{ slug: product.slug }]} label={`Buy this piece, ${price}`} />
+              )}
               {offers.map((o) =>
                 o.paymentLink ? (
                   <a key={o.id} href={o.paymentLink} className="action-link t-body self-start">
@@ -195,7 +194,6 @@ export default async function ProductPage({
                 Or text {SITE.phone}
               </a>
               <p className="t-small mt-2 text-ink-soft">
-                {oneOfOne ? "" : "Choose how many on the payment page, and say which in the note box there. "}
                 Posted tracked from London: UK £4, free over £75; worldwide £14.{" "}
                 <Link href="/shipping" className="inline-link">
                   Delivery and returns

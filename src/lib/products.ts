@@ -317,7 +317,7 @@ export const products: Product[] = [
     price: 600,
     materials: ["Wool crochet blooms on coloured paper clips"],
     story:
-      "Tiny wool blooms, each with its leaf, crocheted by hand and fixed to a coloured paper clip. They mark a page, hold a recipe to the fridge, or sit in the fold of a letter. Five pairings, shown top to bottom in the photograph: red rose and green leaf on a yellow clip; pink bloom and grey leaf on a green clip; deep berry and emerald on a green clip; marigold and navy on a white clip; lilac and turquoise on a pink clip. The price is per clip. Tell us which ones you would like in the note on the payment page.",
+      "Tiny wool blooms, each with its leaf, crocheted by hand and fixed to a coloured paper clip. They mark a page, hold a recipe to the fridge, or sit in the fold of a letter. Five pairings, listed in the order they lie in the photograph, top to bottom. The price is per clip.",
     images: ["posy-page-clips.jpg"],
     sold: false,
     madeOn: "2026-07-04",
@@ -330,7 +330,7 @@ export const products: Product[] = [
     price: 1200,
     materials: ["Hand-painted air-dry clay charms and beads", "cotton thread", "metal clip"],
     story:
-      "Two bag charms, each a string of beads shaped and painted by hand in air-dry clay, finished with a clip for a bag strap or a bunch of keys. On the left in the photograph, the Star and Gourd: a pink painted star, a polka-dot bloom and a folk-patterned drop on a green tassel. On the right, the Toadstool and Blossom: a red toadstool with white spots, painted blossom beads and a star-flower on a string of red beads. The price is per charm. Tell us which one you would like in the note on the payment page; every bead is painted freehand, so no two are the same.",
+      "Two bag charms, each a string of beads shaped and painted by hand in air-dry clay, finished with a clip for a bag strap or a bunch of keys. On the left in the photograph, the Star and Gourd: a pink painted star, a polka-dot bloom and a folk-patterned drop on a green tassel. On the right, the Toadstool and Blossom: a red toadstool with white spots, painted blossom beads and a star-flower on a string of red beads. The price is per charm. Every bead is painted freehand, so no two are the same.",
     images: ["mela-clay-charms.jpg"],
     sold: false,
     madeOn: "2026-07-04",
@@ -356,7 +356,7 @@ export const products: Product[] = [
     price: 600,
     materials: ["Air-dry clay", "sealed with resin", "magnet back"],
     story:
-      "A deep blue rim and scattered green spots, like a lily pad seen from above on still water. A small pebble of air-dry clay, painted by hand and sealed with resin, with a magnet on the back. One of the Mela magnets, made in small numbers and never quite the same twice.",
+      "A deep blue rim and scattered green spots, like a lily pad seen from above on still water. A small pebble of air-dry clay, painted by hand and sealed with resin, with a magnet on the back. One of the Mela magnets, each made once.",
     images: ["lily-pebble-magnet.jpg"],
     sold: false,
     madeOn: "2026-07-03",
@@ -369,7 +369,7 @@ export const products: Product[] = [
     price: 500,
     materials: ["Air-dry clay", "sealed with resin", "magnet back"],
     story:
-      "One tiny palm tree on a sunny cream-and-yellow pebble, a pocket-sized holiday for a fridge door or a filing cabinet. Air-dry clay shaped and painted by hand, sealed with resin, magnet on the back. The smallest and cheapest thing on the table, and often the first to go.",
+      "One tiny palm tree on a sunny cream-and-yellow pebble, a pocket-sized holiday for a fridge door or a filing cabinet. Air-dry clay shaped and painted by hand, sealed with resin, magnet on the back. One of the Mela magnets, each made once.",
     images: ["little-palm-magnet.jpg"],
     sold: false,
     madeOn: "2026-07-03",
@@ -382,7 +382,7 @@ export const products: Product[] = [
     price: 700,
     materials: ["Air-dry clay", "sealed with resin", "magnet back"],
     story:
-      "A candy-pink cat with yellow tabby stripes and a face full of character, painted by hand on a small pebble of air-dry clay and sealed with resin. This is the one cat lovers pick up without thinking twice. Magnet on the back; each one painted a little differently.",
+      "A candy-pink cat with yellow tabby stripes and a face full of character, painted by hand on a small pebble of air-dry clay and sealed with resin. Magnet on the back.",
     images: ["marmalade-cat-magnet.jpg"],
     sold: true,
     madeOn: "2026-07-03",
@@ -473,7 +473,7 @@ export const products: Product[] = [
     price: 1200,
     materials: ["Hand-painted air-dry clay", "glass and acrylic beads", "painted resin barrel beads", "cotton thread tassel", "stainless lobster clip with split ring"],
     story:
-      "A little green-and-gold parrot, the tota of a hundred Indian folk paintings, hand-shaped and painted from clay and hanging beneath a stack of glass cube beads, a folk-painted barrel and a tiny watermelon slice. It clips to a bag strap or a set of keys and swings as you walk. Made by hand in small numbers, each parrot painted a little differently.",
+      "A little green-and-gold parrot, the tota of a hundred Indian folk paintings, hand-shaped and painted from clay and hanging beneath a stack of glass cube beads, a folk-painted barrel and a tiny watermelon slice. It clips to a bag strap or a set of keys and swings as you walk. Made once, by hand.",
     images: ["tota-bag-charm.jpg"],
     sold: false,
     madeOn: "2026-07-04",
@@ -486,7 +486,7 @@ export const products: Product[] = [
     price: 1200,
     materials: ["Hand-painted air-dry clay", "painted clay beads", "cotton cord and tassel", "stainless lobster clip with split ring"],
     story:
-      "A hand-painted clay strawberry, freckled with little gold hearts, swinging on a green cotton cord beneath a pink blossom ring and a striped blue bead. It clips to a bag, a pencil case or a set of keys. Summery, a little sweet, and made by hand in small numbers.",
+      "A hand-painted clay strawberry, freckled with little gold hearts, swinging on a green cotton cord beneath a pink blossom ring and a striped blue bead. It clips to a bag, a pencil case or a set of keys. Summery, a little sweet, and made once, by hand.",
     images: ["strawberry-fields-bag-charm.jpg"],
     sold: false,
     madeOn: "2026-07-04",
@@ -499,7 +499,7 @@ export const products: Product[] = [
     price: 1200,
     materials: ["Hand-painted air-dry clay", "glass and acrylic beads", "painted resin barrel beads", "twisted cotton cord", "stainless lobster clip with split ring"],
     story:
-      "A little matki, the round clay pot of every Indian kitchen, shaped and painted by hand and hung beneath a string of folk-painted beads on a bright twisted cord. It clips to a bag strap or keys and carries a small piece of home around with you. Made by hand in small numbers, each pot painted a little differently.",
+      "A little matki, the round clay pot of every Indian kitchen, shaped and painted by hand and hung beneath a string of folk-painted beads on a bright twisted cord. It clips to a bag strap or keys and carries a small piece of home around with you. Made once, by hand.",
     images: ["matki-bag-charm.jpg"],
     sold: false,
     madeOn: "2026-07-04",
@@ -701,7 +701,7 @@ export const products: Product[] = [
     price: 400,
     materials: ["Glass seed beads", "elastic thread"],
     story:
-      "Tiny rings of glass seed beads, threaded by hand and finished with a single contrasting bead, in white, orange, cobalt, green and mixed colours. Price is per ring; they are made to be stacked. Tell us which colours you would like.",
+      "Tiny rings of glass seed beads, threaded by hand, some plain and some finished with a contrasting bead, in white, orange, cobalt, green and mixed colours. Listed clockwise from the top left of the photograph. The price is per ring; they are made to be stacked.",
     images: ["seed-bead-rings.jpg"],
     sold: false,
     madeOn: "2026-09-13",
@@ -750,7 +750,7 @@ export const products: Product[] = [
     price: 2000,
     materials: ["Green glass seed beads", "mixed stone chips", "one red round bead", "gold-tone lobster clasp"],
     story:
-      "Green seed beads with small stone chips set along the way and one red bead like a poppy at the field edge. Made by hand with a gold-tone clasp. Sister to Lemon Path; they are often bought together.",
+      "Green seed beads with small stone chips set along the way and one red bead like a poppy at the field edge. Made by hand with a gold-tone clasp. Sister to Lemon Path.",
     images: ["meadow-path.jpg"],
     sold: false,
     madeOn: "2026-09-13",

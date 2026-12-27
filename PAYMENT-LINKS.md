@@ -39,11 +39,16 @@ any of them in Stripe and tell me; the site's line updates from the same file.
 5. **Create link**, copy the URL (it starts `https://buy.stripe.com/`), and
    send me all three.
 
-## Two things to know
+## Things to know
 
-- Sales through a Payment Link do not mark pieces sold automatically. The
-  ornaments and rings come in small numbers, so that is fine. If someone buys
-  the Lemon Path and Meadow Path pair, mark both sold by hand the same day
-  (`MARKET-DAY.md`, section 1).
+- **Every piece exists once, and a Payment Link does not know what has gone.**
+  Two people could ask for the same ornament or ring through one. It is safer
+  to leave the ornaments and rings offers as "message us" and agree the pieces
+  first. The Lemon Path and Meadow Path pair is safe if you limit that link to
+  **one** payment in Stripe's options, switch it off if either bracelet sells
+  separately, and mark both sold by hand the day it sells (`MARKET-DAY.md`,
+  section 1).
+- The offer line disappears from the site by itself once too few pieces are
+  left to fill it.
 - The three ornaments offer covers the eight £9 ornaments, not the Reindeer
   Rounds pair (£14). If you want the pair included, say so and I will add it.

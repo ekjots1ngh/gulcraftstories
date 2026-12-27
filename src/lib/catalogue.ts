@@ -10,6 +10,7 @@
  */
 import { products as pieces, type Product as Piece, type Category } from "./products";
 import { editPieces } from "./edit-pieces";
+import { options, saleKey, type Option } from "./options";
 
 export type Currency = "GBP";
 export type Status = "available" | "sold";
@@ -81,16 +82,34 @@ export type Product = {
   featured?: boolean;
   /** Hand-set position; lower comes first. */
   order?: number;
-  /** Made in a batch (part of a collection), so never auto-marked sold. */
-  smallBatch?: boolean;
+  /** The separate items in a listing that shows several; each was made once. */
+  options?: Option[];
   collection?: string;
 };
 
 /** The brand promise, surfaced on cards and product pages. */
 export const ONE_OF_ONE = "One of one, when it's gone, it's gone";
 
-/** Most pieces are one of one; collection pieces are made in batches. */
-export const isOneOfOne = (p: Pick<Product, "smallBatch">) => !p.smallBatch;
+/**
+ * Lay the sales Stripe knows about over the catalogue. Every piece is one of
+ * one, so a sale always means sold; a listing with several items is sold once
+ * all of them have gone. The only place this rule is written.
+ */
+export function withSales(list: Product[], sales: string[]): Product[] {
+  const sold = new Set(sales);
+  return list.map((p) => {
+    if (!p.options) return sold.has(p.slug) ? { ...p, status: "sold" } : p;
+    const left = p.options.map((o) => ({ ...o, sold: o.sold || p.status === "sold" || sold.has(saleKey(p.slug, o.key)) }));
+    return { ...p, options: left, status: left.every((o) => o.sold) ? "sold" : p.status };
+  });
+}
+
+/** How many separate things can still be bought from this listing. */
+export const itemsLeft = (p: Product) =>
+  p.status === "sold" ? 0 : p.options ? p.options.filter((o) => !o.sold).length : 1;
+
+/** "£49", or "£6 each" for a listing with several items. */
+export const priceLabel = (p: Product) => `${formatMoney(p.price)}${p.options ? " each" : ""}`;
 
 /* ---------- derivation ---------- */
 
@@ -142,7 +161,7 @@ function derive(p: Piece): Product {
     addedAt: p.madeOn ?? "2026-01-01",
     featured: p.order !== undefined,
     order: p.order,
-    smallBatch: p.collection !== undefined,
+    options: options[p.id],
     collection: p.collection,
   };
 }

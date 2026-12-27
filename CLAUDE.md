@@ -174,7 +174,7 @@ piece), `order` (manual sort). 42 pieces. Managed by scripts, see
 
 `src/lib/catalogue.ts` **derives** the richer shape the UI renders (browse
 taxonomies type / edit / material, pounds prices, image objects with swatches,
-`featured`, `smallBatch` for collection pieces) so pages never read
+`featured`, `options` for listings with several items) so pages never read
 `products.ts` directly; edit membership lives in `src/lib/edit-pieces.ts`.
 
 **Photos:** originals go in `/photos-inbox` named by slug; `npm run images`
@@ -236,10 +236,13 @@ this edit" (`getPostsForEdit`); posts link back to pieces/edits in their body.
 
 ### Buying (there is no basket)
 Each piece is bought from its own page: `BuyLink` posts
-`{ items: [{ slug, quantity: 1 }] }` to `/api/checkout` and redirects to
-Stripe's hosted page. Collection pieces (magnets, clips, charms, ornaments, rings)
-get `adjustable_quantity` on the Stripe line item, so the buyer chooses how
-many there. Fixed sets (Chevron Sea Set, Reindeer Rounds) are simply one
+`{ items: [{ slug }] }` to `/api/checkout` and redirects to
+Stripe's hosted page. There is never a quantity: every piece sells once.
+Listings whose photo shows several items (Posy Page Clips, Mela Clay Charms,
+Seed Bead Rings) list each one in `src/lib/options.ts`; `BuyChoice` lets the
+buyer tick them, the API takes `{ slug, option }`, and each is stamped on the
+order as `slug/option` and sold on its own. `withSales()` in `catalogue.ts` is
+the only place sales are applied to the catalogue. Fixed sets (Chevron Sea Set, Reindeer Rounds) are simply one
 piece with one price. Mix-and-match offers ("any three ornaments for £24")
 are not handled by the site; the plan is a Stripe Payment Link per offer,
 linked from the eligible pieces, once the founder decides the prices (see
@@ -271,7 +274,7 @@ UK/international in GBP.)
   `STRIPE_SECRET_KEY` is unset (endpoints then respond "not connected yet"
   instead of crashing). **Keys are read from env vars only — never hard-coded.**
 - `POST /api/checkout` — builds line items **server-side from our own product
-  data** (client sends only slug + quantity, so prices can't be tampered with),
+  data** (client sends only which pieces, so prices can't be tampered with),
   creates a Checkout Session, returns its URL. Collects shipping/billing address
   + phone; offers UK + worldwide flat-rate shipping; GBP. **Refuses any piece
   that is already sold or reserved** (returns 409) so a one-of-one is never sold
@@ -279,10 +282,14 @@ UK/international in GBP.)
 - **Sold-sync without a database** (`src/lib/sold.ts`): Stripe is the source of
   truth for what's sold. `getSoldSlugs()` (cached, used by home/shop/product/
   archive, which are ISR `revalidate=60`) reads paid pieces back from *completed*
-  Checkout Sessions; `getUnavailableSlugs()` (fresh, used by `/api/checkout`)
+  Checkout Sessions; `getUnavailable()` (fresh, used by `/api/checkout`)
   adds pieces held in another shopper's *open, unexpired* session as a short
-  reservation. With no Stripe key everything reads "available", as before. A
+  reservation, and refuses the sale if Stripe cannot be read; `lostTheRace()`
+  settles two people buying in the same second. With no Stripe key everything reads "available", as before. A
   piece's static `status: "sold"` still works as a permanent manual override.
+- Pages are saved copies, so a sale clears them at once: the thank-you page
+  posts its session to `/api/sold` (and the webhook does the same when set up),
+  which calls `refreshSoldPages()`. A refused checkout refreshes them too.
 - `src/components/BuyLink.tsx` — the "Buy this piece" text link; posts one
   slug, redirects to Stripe.
 - `/checkout/success?session_id=…` — verifies the session server-side and shows
@@ -479,4 +486,6 @@ design/previews/  screenshots (homepage, shop, product, cart, journal, direction
 - [ ] Founder: create the three Payment Links; confirm the Formspree env vars
       in Vercel; send a full-resolution portrait; return the for-guljeet pack
 
-> Development branch: `claude/funny-wozniak-M7VpJ`.
+> `claude/funny-wozniak-M7VpJ` is the **live** branch: Vercel builds production
+> from it (not from `main`). Work on another branch and merge only when the
+> founder says to put it live.

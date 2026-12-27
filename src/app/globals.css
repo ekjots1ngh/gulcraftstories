@@ -219,6 +219,15 @@ h1, h2, h3, h4 {
   font: inherit;
 }
 
+/* Tick box beside each item in a listing that shows several. */
+.choice {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.25rem;
+  flex: none;
+  accent-color: var(--color-green);
+}
+
 /* Skip-to-content link, visible only when focused (keyboard users) */
 .skip-link {
   position: fixed;

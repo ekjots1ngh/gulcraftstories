@@ -14,6 +14,14 @@ export const MARKER = "  // add-piece appends new pieces above this line";
 export const CATEGORIES = ["Necklaces", "Earrings", "Bracelets", "Crochet", "Clay"];
 export const NAME_MAX = 40;
 
+export const OPTIONS_FILE = path.join(ROOT, "src", "lib", "options.ts");
+
+/** The separate items inside listings that show several, keyed by slug. */
+export async function loadOptions() {
+  const mod = await import(pathToFileURL(OPTIONS_FILE).href + `?t=${Date.now()}`);
+  return mod.options;
+}
+
 /** Load the catalogue exactly as the site sees it. */
 export async function loadProducts() {
   const mod = await import(pathToFileURL(DATA_FILE).href + `?t=${Date.now()}`);

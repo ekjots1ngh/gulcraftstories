@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getStripe } from "@/lib/stripe";
+import { MarkSold } from "@/components/MarkSold";
 
 export const metadata: Metadata = {
   title: "Thank you",
@@ -48,6 +49,7 @@ export default async function CheckoutSuccessPage({
       <div className="mx-auto w-full max-w-[620px] px-5 py-16 lg:px-10 lg:py-24">
         {state === "paid" && (
           <>
+            {session_id && <MarkSold sessionId={session_id} />}
             <h1 className="t-display">Thank you.</h1>
             <div className="t-body mt-6 flex flex-col gap-4">
               <p>

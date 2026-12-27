@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { Product } from "@/lib/catalogue";
-import { formatMoney } from "@/lib/catalogue";
+import { priceLabel } from "@/lib/catalogue";
 import { PieceImage } from "./PieceImage";
 import { cn } from "@/lib/cn";
 
@@ -46,7 +46,7 @@ export function ProductCard({
           {product.name}
           {sold && <span className="text-clay"> Sold</span>}
         </p>
-        {!sold && <p className="t-small text-ink-soft">{formatMoney(product.price)}</p>}
+        {!sold && <p className="t-small text-ink-soft">{priceLabel(product)}</p>}
       </div>
     </Link>
   );

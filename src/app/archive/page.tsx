@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ProductCard } from "@/components/ProductCard";
-import { products, isOneOfOne } from "@/lib/catalogue";
+import { products, withSales } from "@/lib/catalogue";
 import { getSoldSlugs } from "@/lib/sold";
 
 export const metadata: Metadata = {
@@ -15,9 +15,8 @@ export const revalidate = 60;
 
 export default async function ArchivePage() {
   const soldSlugs = await getSoldSlugs();
-  const archive = products
-    .filter((p) => p.status === "sold" || (isOneOfOne(p) && soldSlugs.includes(p.slug)))
-    .map((p) => ({ ...p, status: "sold" as const }))
+  const archive = withSales(products, soldSlugs)
+    .filter((p) => p.status === "sold")
     .sort((a, b) => (a.addedAt < b.addedAt ? 1 : -1));
 
   return (

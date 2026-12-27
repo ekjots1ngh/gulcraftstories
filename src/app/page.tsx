@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ProductCard } from "@/components/ProductCard";
 import { PieceImage } from "@/components/PieceImage";
 import { Bead, Pendant, Run, type BeadKind } from "@/components/Beads";
-import { products, isOneOfOne, formatMoney, sortProducts, type Product } from "@/lib/catalogue";
+import { products, withSales, formatMoney, sortProducts } from "@/lib/catalogue";
 import { getSoldSlugs } from "@/lib/sold";
 import { upcomingMarkets, formatMarketDate } from "@/lib/markets";
 import { SITE, MAKER_NAME } from "@/lib/site";
@@ -29,9 +29,7 @@ const LOOSE: { kind: BeadKind; left: string; top: string; turn: number; wide?: b
  */
 export default async function Home() {
   const soldSlugs = await getSoldSlugs();
-  const withSold = (list: Product[]) =>
-    list.map((p) => (isOneOfOne(p) && soldSlugs.includes(p.slug) ? { ...p, status: "sold" as const } : p));
-  const all = withSold([...products]);
+  const all = withSales(products, soldSlugs);
   const live = sortProducts(all, "featured").filter((p) => p.status === "available");
 
   // The opening photograph is part of the story, so it stays even once sold.

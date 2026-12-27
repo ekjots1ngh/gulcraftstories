@@ -44,9 +44,9 @@ no exclamation marks, no em dashes, no uppercase labels.
 ## Decisions that are settled
 
 - **One of one.** Every piece is made once. Sold pieces stay on show, faded,
-  with "Sold" after the name. Collection pieces (magnets, clips, charms,
-  ornaments, rings) exist in small numbers and are bought with a quantity
-  chosen on the payment page.
+  with "Sold" after the name. Every piece,
+  including magnets, ornaments, clips, charms and rings, exists once and sells
+  once. Where one photo shows several, the buyer ticks which ones.
 - **Buying.** "Buy this piece, £49" goes straight to Stripe's hosted page.
   No basket, no accounts. Mix-and-match offers are Stripe Payment Links.
 - **Prices in pounds only.** No currency switcher.

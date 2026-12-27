@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import type Stripe from "stripe";
 import { getStripe } from "@/lib/stripe";
+import { refreshSoldPages } from "@/lib/refresh-sold";
 
 /**
  * POST /api/stripe/webhook  (OPTIONAL, for automated order fulfilment)
@@ -48,6 +49,7 @@ export async function POST(req: NextRequest) {
       // decrement stock. `session.id`, `session.customer_details`,
       // `session.amount_total` are available here.
       console.log("✅ Paid checkout session:", session.id);
+      refreshSoldPages();
       break;
     }
     case "checkout.session.expired":

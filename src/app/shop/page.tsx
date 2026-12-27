@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { CollectionGrid } from "@/components/CollectionGrid";
 import { TABS, isTab } from "@/lib/tabs";
-import { products, isOneOfOne } from "@/lib/catalogue";
+import { products, withSales } from "@/lib/catalogue";
 import { getSoldSlugs } from "@/lib/sold";
 
 // Reflect pieces sold through Stripe, re-checked at least once a minute.
@@ -23,9 +23,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
   const { type } = await searchParams;
   // Override the catalogue status with anything sold through Stripe.
   const soldSlugs = await getSoldSlugs();
-  const shown = products.map((p) =>
-    isOneOfOne(p) && soldSlugs.includes(p.slug) ? { ...p, status: "sold" as const } : p,
-  );
+  const shown = withSales(products, soldSlugs);
 
   return (
     <main className="flex-1">

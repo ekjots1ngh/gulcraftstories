@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { products, isOneOfOne, formatMoney, sortProducts } from "@/lib/catalogue";
+import { products, withSales, priceLabel, sortProducts } from "@/lib/catalogue";
 import { getSoldSlugs } from "@/lib/sold";
 import { qrSvg, SITE_URL } from "@/lib/qr";
 
@@ -19,15 +19,14 @@ export const revalidate = 60;
 export default async function PriceCardsPage() {
   const soldSlugs = await getSoldSlugs();
   const live = sortProducts(
-    products.filter((p) => p.status !== "sold" && !(isOneOfOne(p) && soldSlugs.includes(p.slug))),
+    withSales(products, soldSlugs).filter((p) => p.status !== "sold"),
     "featured",
   );
   const cards = await Promise.all(
     live.map(async (p) => ({
       slug: p.slug,
       name: p.name,
-      price: formatMoney(p.price),
-      each: !isOneOfOne(p),
+      price: priceLabel(p),
       qr: await qrSvg(`${SITE_URL}/shop/${p.slug}`),
     })),
   );
@@ -60,7 +59,6 @@ export default async function PriceCardsPage() {
                 <p className="font-display text-[15pt] leading-tight text-ink">{c.name}</p>
                 <p className="t-small mt-1 text-ink-soft">
                   {c.price}
-                  {c.each ? " each" : ""}
                 </p>
               </div>
               <div className="flex items-end justify-between gap-2">

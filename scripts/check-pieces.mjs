@@ -10,7 +10,7 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
-import { loadProducts, CATEGORIES, NAME_MAX, IMAGES_DIR, imageBase } from "./lib/pieces.mjs";
+import { loadProducts, loadOptions, CATEGORIES, NAME_MAX, IMAGES_DIR, imageBase } from "./lib/pieces.mjs";
 
 const WIDTHS = [480, 960, 1600];
 const RATIO = 4 / 5;
@@ -51,6 +51,19 @@ async function main() {
       const meta = await sharp(path.join(IMAGES_DIR, `${base}-1600.webp`)).metadata();
       const ratio = meta.width / meta.height;
       if (Math.abs(ratio - RATIO) / RATIO > 0.01) add(`${base} is ${meta.width}x${meta.height}, not 4:5 (re-run npm run images)`);
+    }
+  }
+
+  for (const [slug, list] of Object.entries(await loadOptions())) {
+    const add = (msg) => problems.push(`${slug} (src/lib/options.ts): ${msg}`);
+    if (!seen.has(slug)) add("there is no piece with this slug in products.ts");
+    const keys = list.map((o) => o.key);
+    if (!list.length) add("has no items");
+    if (new Set(keys).size !== keys.length) add("two items share a key");
+    for (const o of list) {
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(o.key)) add(`key "${o.key}" must be lowercase letters, numbers and hyphens`);
+      if (!o.label?.trim()) add(`${o.key} has no label`);
+      if (typeof o.sold !== "boolean") add(`${o.key} needs sold: true or sold: false`);
     }
   }
 

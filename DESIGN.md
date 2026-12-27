@@ -122,8 +122,9 @@ There are no buttons. Actions are text links.
 - **Product**: image (tap for a full-screen close-up; swipe or arrow between
   photos), name (Display), price (Small, ink-soft), materials (Small), story
   (Story size, her words), then "Buy this piece, £49" (straight to Stripe's page, no
-  basket), "Ask about it on Instagram" and a quiet "Or text" line with the number. Collection
-  pieces say "Buy, £5 each" and the quantity is chosen on Stripe's page. Sold
+  basket), "Ask about it on Instagram" and a quiet "Or text" line with the number. Where one
+  photo shows several items (clips, charms, rings) there is a plain tick list,
+  each item sold once, and the link adds them up: "Buy these 2, £12". Sold
   pieces show "Sold" after the name and no actions.
 - **About**: her name (Display), her own words (Body, placeholder until she
   writes them), one portrait, the market photos below at 4:5.
