@@ -7,7 +7,8 @@ import { PieceImage } from "./PieceImage";
 import { cn } from "@/lib/cn";
 
 /**
- * A piece in the grid: the photo in a 4:5 frame, the name, the price. No
+ * A piece in the grid: the photo on a pale mount (so photos of different
+ * shapes still line up), the name, the price. No
  * badges, no overlays, no quick view. Sold pieces stay in place with the
  * photo faded and the word Sold after the name. If a second photo exists it
  * fades in on hover.
@@ -26,7 +27,7 @@ export function ProductCard({
 
   return (
     <Link href={`/shop/${product.slug}`} className={cn("card-lift group block", sold && "cursor-default")}>
-      <div className={cn("relative", sold && "opacity-55")}>
+      <div className={cn("relative bg-ivory-deep p-[5%]", sold && "opacity-55")}>
         <PieceImage
           src={first?.src}
           label={first?.alt ?? product.name}
@@ -35,7 +36,7 @@ export function ProductCard({
           sizes={sizes}
         />
         {second?.src && !sold && (
-          <div className="img-fade pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100" aria-hidden>
+          <div className="img-fade pointer-events-none absolute inset-0 bg-ivory-deep p-[5%] opacity-0 group-hover:opacity-100" aria-hidden>
             <PieceImage src={second.src} label="" fit="contain" sizes={sizes} />
           </div>
         )}

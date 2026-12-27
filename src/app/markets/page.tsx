@@ -52,7 +52,7 @@ export default function MarketsPage() {
       {eventsLd.length > 0 && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(eventsLd) }} />
       )}
-      <div className="mx-auto w-full max-w-[1120px] px-5 pt-2 lg:px-10 lg:pt-6">
+      <div className="mx-auto w-full max-w-[1280px] px-5 pt-2 lg:px-10 lg:pt-6">
         <h1 className="t-display">Markets</h1>
         <p className="t-body mt-4 max-w-[620px]">
           She sells in person at markets around {SITE.city}. Come and try

@@ -38,7 +38,7 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
 
   return (
     <main className="flex-1">
-      <div className="mx-auto w-full max-w-[1120px] px-5 pt-2 lg:px-10 lg:pt-6">
+      <div className="mx-auto w-full max-w-[1280px] px-5 pt-2 lg:px-10 lg:pt-6">
         <header className="max-w-[620px]">
           <h1 className="t-display">{edit.name}</h1>
           <p className="t-body mt-4 text-ink-soft">{content.meaning}</p>

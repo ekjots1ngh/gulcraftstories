@@ -108,7 +108,7 @@ export function Header() {
 
   return (
     <header className="w-full bg-ivory">
-      <div className="mx-auto flex w-full max-w-[1120px] items-center justify-between px-5 py-4 lg:px-10 lg:py-5">
+      <div className="mx-auto flex w-full max-w-[1280px] items-center justify-between px-5 py-4 lg:px-10 lg:py-5">
         <Logo />
 
         <nav aria-label="Main" className="hidden lg:block">
@@ -132,7 +132,7 @@ export function Header() {
 
       {open && (
         <nav id="mobile-nav" aria-label="Main" className="border-t border-brass/40 bg-ivory lg:hidden">
-          <ul className="mx-auto flex w-full max-w-[1120px] flex-col px-5 py-4">
+          <ul className="mx-auto flex w-full max-w-[1280px] flex-col px-5 py-4">
             <Suspense fallback={<PlainNavList mobile onNavigate={() => setOpen(false)} />}>
               <NavList mobile onNavigate={() => setOpen(false)} />
             </Suspense>

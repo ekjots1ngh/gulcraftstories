@@ -85,7 +85,7 @@ cream as the breathing room.
 | `ink` | `#241F1C` | Body text |
 
 ### Typography
-- **Display / headings:** **Fraunces** (high-contrast serif) — heritage + editorial warmth.
+- **Display / headings:** **Eczar** (sturdy serif drawn in India for Latin and Devanagari).
 - **Body / UI:** **Hanken Grotesk** (humanist sans) — modern, legible for long story text.
 - Serif tells the story; sans runs the shop.
 - Tokens: `font-display`, `font-sans`.
@@ -115,15 +115,15 @@ lifting; UI stays quiet. (Mockups use placeholders until real photos arrive.)
 Home · /shop (tabs: All · Necklaces · Earrings · Bracelets and rings · Crochet · Clay · Little gifts)
 → /shop/[slug] (Buy this piece → Stripe hosted Checkout, no basket) · /about · /markets
 Header: Necklaces · Earrings · Bracelets · Crochet · Clay · Gifts · About · Markets · Instagram
-Footer (green): contact (Instagram, WhatsApp, email) · Pieces · Her (About, Markets, Bespoke,
+Footer (green): contact (Instagram, text, email) · Pieces · Her (About, Markets, Bespoke,
 Contact) · Help (delivery, returns, international, FAQ, care, size guide, vouchers)
 · Elsewhere (the edits, journal, archive: retired from the nav, still reachable)
 ```
 
 ### The gallery rebuild (September 2026): read `DESIGN.md` first
-The site now follows **`DESIGN.md`** ("gallery, not shop"): ivory page, ink
-text, clay as the one warm accent, brass hairlines, the roundel's green for
-the footer and focus ring; Fraunces for display, Hanken Grotesk for body;
+The site now follows **`DESIGN.md`** ("gallery, not shop"): white-wall page, ink
+text, red thread as the one warm accent, the roundel's green for
+the footer and focus ring; Eczar for display, Hanken Grotesk for body;
 square corners, no shadows, no gradients, no badges or overlays on photos, no
 buttons (actions are text links), no uppercase labels, no em dashes, no
 exclamation marks. Photos sit in a **4:5 frame, uncropped** (`PieceImage`
@@ -136,15 +136,16 @@ utilities can still override them. The older jewel-tone token names remain
 as aliases for pages not yet redesigned (edits, journal, archive, support
 pages); do not use them in new work.
 
-Screens: **Home** = one photograph, one line about her by name (`MAKER_NAME`
-in `src/lib/site.ts`, a placeholder until she chooses), six pieces, "Find her
-next" from `src/lib/markets.ts`. **/shop** = `CollectionGrid` (client) with
+Screens: **Home** = "Gul means flower." with one photograph, then the strand:
+a red thread with beads drawn from Bazaar Song (`src/components/Beads.tsx`)
+running through three chapters of real photographs, then six pieces and the
+next markets from `src/lib/markets.ts`. **/shop** = `CollectionGrid` (client) with
 category tabs from `src/lib/tabs.ts` that filter in memory and keep
 `?type=` in the address bar; "Little gifts" is everything at £15 or under.
 **Product** = `ProductGallery` (tap for the `Lightbox`: swipe, arrow keys,
 Escape, focus held inside), name, price, materials, story, then `BuyLink`
 ("Buy this piece, £49", straight to Stripe) and "Ask about it on Instagram"
-plus a quiet WhatsApp line. Sold pieces fade and say "Sold" after the name
+plus a quiet "Or text" line (`smsLink()`). Sold pieces fade and say "Sold" after the name
 with no actions. **/about** = her name, bracketed placeholders for her words
 and portrait, the market photos. **/markets** = upcoming then past dates from
 the data file. `/our-story`, `/cart` and `/wishlist` redirect.
@@ -293,7 +294,6 @@ UK/international in GBP.)
 **Env vars** (see `.env.example`; copy to `.env.local`, never commit real keys):
 `STRIPE_SECRET_KEY` (required), `STRIPE_WEBHOOK_SECRET` (optional, webhook only),
 `NEXT_PUBLIC_SITE_URL` (optional, for custom-domain absolute URLs),
-`NEXT_PUBLIC_WHATSAPP_NUMBER` (optional, the WhatsApp links),
 `NEXT_PUBLIC_FORMSPREE_CONTACT` and `NEXT_PUBLIC_FORMSPREE_BESPOKE` (the forms; without
 them the forms open the visitor's email app instead).
 
@@ -332,9 +332,9 @@ None of this is legal advice; the founder adapted and approved the copy.
 - **Instagram** — a text link in the header and drawer, "Ask about it on
   Instagram" on every product page (`instagramDmLink()`), on the home page and
   About, and in the footer.
-- **WhatsApp** — a plain text link on product pages (pre-filled with the piece
-  name) and in the footer, via `whatsappLink(message)`; number from
-  `NEXT_PUBLIC_WHATSAPP_NUMBER`. The floating button is gone.
+- **Phone** — ordinary calls and text messages only; her number is not on
+  WhatsApp. It lives in one place, `SITE.phone` in `src/lib/site.ts`; `smsLink()`
+  and `telLink` are derived from it.
 - **Retired at the founder's request:** the basket, quick view, wishlist
   (`/wishlist` redirects), currency switcher (GBP only), announcement bar,
   trust badges, testimonials/reviews, the free-delivery meter and upsell strip,

@@ -18,7 +18,7 @@ import {
   mainImageUrl,
 } from "@/lib/catalogue";
 import { getSoldSlugs } from "@/lib/sold";
-import { whatsappLink, instagramDmLink } from "@/lib/site";
+import { SITE, smsLink, instagramDmLink } from "@/lib/site";
 import { offersFor } from "@/lib/offers";
 
 // Re-check sold status (from Stripe) at least once a minute.
@@ -114,13 +114,13 @@ export default async function ProductPage({
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
 
-      <div className="mx-auto w-full max-w-[1120px] px-5 pt-4 lg:px-10 lg:pt-8">
+      <div className="mx-auto w-full max-w-[1280px] px-5 pt-4 lg:px-10 lg:pt-8">
         <Link href={`/shop?type=${product.type}`} className="nav-link t-small text-ink-soft">
           Back to {typeName(product.type).toLowerCase()}
         </Link>
       </div>
 
-      <article className="mx-auto grid w-full max-w-[1120px] gap-8 px-5 pt-4 lg:grid-cols-[55fr_45fr] lg:gap-16 lg:px-10 lg:pt-6">
+      <article className="mx-auto grid w-full max-w-[1280px] gap-8 px-5 pt-4 lg:grid-cols-[55fr_45fr] lg:gap-16 lg:px-10 lg:pt-6">
         <ProductGallery images={product.images} name={product.name} sold={sold} />
 
         <div className="flex flex-col gap-4 lg:pt-2">
@@ -131,7 +131,7 @@ export default async function ProductPage({
           {!sold && <p className="t-small text-ink-soft">{price}</p>}
           <p className="t-small text-ink-soft">{product.materialsList.join(", ")}</p>
 
-          <div className="t-body mt-2 flex max-w-[620px] flex-col gap-4">
+          <div className="t-story mt-2 flex max-w-[620px] flex-col gap-4">
             {paragraphs.map((para, i) => (
               <p key={i}>{para}</p>
             ))}
@@ -189,12 +189,10 @@ export default async function ProductPage({
                 Ask about it on Instagram
               </a>
               <a
-                href={whatsappLink(`Hello, I am asking about ${product.name} on gulcraftstories.com.`)}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={smsLink(`Hello, I am asking about ${product.name} on gulcraftstories.com.`)}
                 className="action-link t-small self-start text-ink-soft"
               >
-                Or send a WhatsApp
+                Or text {SITE.phone}
               </a>
               <p className="t-small mt-2 text-ink-soft">
                 {oneOfOne ? "" : "Choose how many on the payment page, and say which in the note box there. "}
@@ -210,7 +208,7 @@ export default async function ProductPage({
       </article>
 
       {(previous || next) && (
-        <nav aria-label="Previous and next piece" className="mx-auto w-full max-w-[1120px] px-5 pt-12 lg:px-10 lg:pt-16">
+        <nav aria-label="Previous and next piece" className="mx-auto w-full max-w-[1280px] px-5 pt-12 lg:px-10 lg:pt-16">
           <div className="flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-brass/40 pt-6">
             {previous ? (
               <Link href={`/shop/${previous.slug}`} rel="prev" className="action-link t-small">
@@ -229,7 +227,7 @@ export default async function ProductPage({
       )}
 
       {related.length > 0 && (
-        <section className="mx-auto w-full max-w-[1120px] px-5 pt-16 lg:px-10 lg:pt-24" aria-labelledby="more-pieces">
+        <section className="mx-auto w-full max-w-[1280px] px-5 pt-16 lg:px-10 lg:pt-24" aria-labelledby="more-pieces">
           <FadeIn>
             <div className="flex items-baseline justify-between gap-4">
               <h2 id="more-pieces" className="t-heading">

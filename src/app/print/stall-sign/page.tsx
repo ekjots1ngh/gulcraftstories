@@ -21,7 +21,7 @@ export default async function StallSignPage() {
         header, footer, .skip-link { display: none !important; }
         @page { size: A5 portrait; margin: 0; }
         @media print { .no-print { display: none !important; } body { background: #fff !important; } }
-        .sign { width: 148mm; height: 210mm; margin: 0 auto; padding: 16mm 14mm; background: #F8F3E9; display: flex; flex-direction: column; justify-content: space-between; break-inside: avoid; }
+        .sign { width: 148mm; height: 210mm; margin: 0 auto; padding: 16mm 14mm; background: #FCFBF8; display: flex; flex-direction: column; justify-content: space-between; break-inside: avoid; }
         .sign .qr svg { width: 58mm; height: 58mm; }
       `}</style>
       <main className="w-full px-5 py-8 print:p-0">

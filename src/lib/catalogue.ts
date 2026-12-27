@@ -79,6 +79,8 @@ export type Product = {
   status: Status;
   addedAt: string;
   featured?: boolean;
+  /** Hand-set position; lower comes first. */
+  order?: number;
   /** Made in a batch (part of a collection), so never auto-marked sold. */
   smallBatch?: boolean;
   collection?: string;
@@ -139,6 +141,7 @@ function derive(p: Piece): Product {
     status: p.sold ? "sold" : "available",
     addedAt: p.madeOn ?? "2026-01-01",
     featured: p.order !== undefined,
+    order: p.order,
     smallBatch: p.collection !== undefined,
     collection: p.collection,
   };
@@ -206,8 +209,9 @@ export function sortProducts(list: Product[], key: SortKey): Product[] {
     default:
       return arr.sort(
         (a, b) =>
-          Number(Boolean(b.featured)) - Number(Boolean(a.featured)) ||
-          (a.addedAt < b.addedAt ? 1 : -1),
+          (a.order ?? Infinity) === (b.order ?? Infinity)
+            ? b.addedAt.localeCompare(a.addedAt)
+            : (a.order ?? Infinity) - (b.order ?? Infinity),
       );
   }
 }

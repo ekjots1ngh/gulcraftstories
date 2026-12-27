@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Hanken_Grotesk } from "next/font/google";
+import { Eczar, Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Analytics } from "@vercel/analytics/next";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+// Eczar: a sturdy text serif drawn in India for Latin and Devanagari together.
+const eczar = Eczar({
+  variable: "--font-eczar",
   subsets: ["latin"],
   display: "swap",
 });
@@ -21,7 +22,7 @@ const SITE_DESC =
   "Handmade jewellery and small clay and crochet pieces, each made once in London. Necklaces, earrings, bracelets, charms and ornaments, with the materials and the story of every piece.";
 
 export const viewport: Viewport = {
-  themeColor: "#F8F3E9",
+  themeColor: "#FCFBF8",
 };
 
 export const metadata: Metadata = {
@@ -66,7 +67,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${hanken.variable} h-full antialiased`}
+      className={`${eczar.variable} ${hanken.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-ivory text-ink">
         <a href="#main-content" className="skip-link">Skip to content</a>

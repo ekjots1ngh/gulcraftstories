@@ -24,7 +24,7 @@ const hasPortrait = existsSync(join(process.cwd(), "public", "images", `${PORTRA
 export default function AboutPage() {
   return (
     <main className="flex-1">
-      <article className="mx-auto grid w-full max-w-[1120px] gap-8 px-5 pt-2 lg:grid-cols-[45fr_55fr] lg:gap-16 lg:px-10 lg:pt-6">
+      <article className="mx-auto grid w-full max-w-[1280px] gap-8 px-5 pt-2 lg:grid-cols-[45fr_55fr] lg:gap-16 lg:px-10 lg:pt-6">
         <div>
           <PieceImage
             src={hasPortrait ? `/images/${PORTRAIT}` : undefined}
@@ -76,7 +76,7 @@ export default function AboutPage() {
         </div>
       </article>
 
-      <section className="mx-auto w-full max-w-[1120px] px-5 pt-16 lg:px-10 lg:pt-24" aria-labelledby="markets-photos">
+      <section className="mx-auto w-full max-w-[1280px] px-5 pt-16 lg:px-10 lg:pt-24" aria-labelledby="markets-photos">
         <FadeIn>
           <h2 id="markets-photos" className="t-heading">
             Choosing the materials
