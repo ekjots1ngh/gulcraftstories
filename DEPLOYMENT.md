@@ -22,7 +22,6 @@ connect a custom domain, and confirm checkout works in **test mode** before goin
 | `STRIPE_SECRET_KEY` | **Yes** | 🔒 **Secret** | Server-side Stripe key. Starts `sk_test_…` (test) / `sk_live_…` (live). |
 | `STRIPE_WEBHOOK_SECRET` | Optional | 🔒 **Secret** | Only for the order-fulfilment webhook. Starts `whsec_…`. |
 | `NEXT_PUBLIC_SITE_URL` | Optional | Public | Your live URL, e.g. `https://gulcraftstories.com`. Used for checkout return URLs + link previews. |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Optional | Public | WhatsApp number, digits only (e.g. `447700900000`). |
 
 🔒 **Security:** the two secret keys have **no** `NEXT_PUBLIC_` prefix, so they stay
 on the server and are never sent to the browser. **Never put real keys in the repo** —
@@ -40,7 +39,6 @@ dashboard. `.env.local` is gitignored.
    (`next build`) and Output as default. Don't deploy yet.
 4. Expand **Environment Variables** and add (for now, the **test** key):
    - `STRIPE_SECRET_KEY` = your `sk_test_…` key
-   - (optional) `NEXT_PUBLIC_WHATSAPP_NUMBER` = your number, digits only
    - Leave `NEXT_PUBLIC_SITE_URL` for now (add it after the domain step).
    - Apply to **Production, Preview, and Development**.
 5. Click **Deploy**. After ~1–2 minutes you'll get a live URL like

@@ -50,7 +50,7 @@ no exclamation marks, no em dashes, no uppercase labels.
 - **Buying.** "Buy this piece, £49" goes straight to Stripe's hosted page.
   No basket, no accounts. Mix-and-match offers are Stripe Payment Links.
 - **Prices in pounds only.** No currency switcher.
-- **Contact.** Instagram first, then WhatsApp, then email. Text links, no
+- **Contact.** Instagram first, then a text message to her phone, then email. Text links, no
   floating buttons.
 - **Photos.** 4:5 portrait, uncropped, on a plain background; the pipeline
   pads other shapes and never crops.

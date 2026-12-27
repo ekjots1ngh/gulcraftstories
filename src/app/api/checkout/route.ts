@@ -35,7 +35,7 @@ const INTL_SHIPPING_PENCE = 1400; // £14.00, International Tracked & Signed (wo
  * The concierge tier: the piece is delivered BY HAND by the founder's family.
  * Deliberately priced very high, it exists as a true luxury option (the price
  * genuinely covers travel anywhere with margin) and as an anchor that makes
- * standard shipping look effortless. Arranged over WhatsApp after the order.
+ * standard shipping look effortless. Arranged by text message after the order.
  */
 const HAND_LONDON_PENCE = 9900; // £99.00, hand-delivered within London
 const HAND_WORLD_PENCE = 500000; // £5,000.00, hand-delivered anywhere on Earth
@@ -72,7 +72,7 @@ function shippingOptions(
     {
       shipping_rate_data: {
         type: "fixed_amount",
-        display_name: "Hand-delivered by the maker's family, London only (arranged on WhatsApp)",
+        display_name: "Hand-delivered by the maker's family, London only (arranged by text message)",
         fixed_amount: { amount: HAND_LONDON_PENCE, currency: "gbp" },
         delivery_estimate: {
           minimum: { unit: "business_day", value: 1 },

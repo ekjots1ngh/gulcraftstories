@@ -37,7 +37,7 @@ export default function PrivacyPage() {
           <h2>When you write to us</h2>
           <p>
             Messages through the contact or bespoke forms are delivered by
-            Formspree to our inbox, and messages on Instagram, WhatsApp or email
+            Formspree to our inbox, and messages on Instagram, by text or by email
             go to those services in the usual way. We keep them only as long as
             the conversation needs.
           </p>

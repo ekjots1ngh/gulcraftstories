@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { SITE, whatsappLink } from "@/lib/site";
+import { SITE, smsLink } from "@/lib/site";
 
 // When a Formspree endpoint is configured (Vercel env var), the form sends
 // directly to the studio inbox. Without it, it falls back to opening the
@@ -80,7 +80,7 @@ export function BespokeForm() {
           <a href={`mailto:${SITE.email}`} className="inline-link">
             {SITE.email}
           </a>{" "}
-          or message on WhatsApp.
+          or text {SITE.phone}.
         </p>
       )}
       <p className="t-small text-ink-soft">
@@ -88,8 +88,8 @@ export function BespokeForm() {
           ? "Your enquiry goes straight to the studio inbox."
           : "This opens your email app with the enquiry ready to send."}{" "}
         Prefer to talk it through?{" "}
-        <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-link">
-          Message on WhatsApp
+        <a href={smsLink()} className="inline-link">
+          Text {SITE.phone}
         </a>
         .
       </p>

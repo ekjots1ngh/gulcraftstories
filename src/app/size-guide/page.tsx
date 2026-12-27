@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell, PageIntro, Prose } from "@/components/Page";
-import { whatsappLink } from "@/lib/site";
+import { smsLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Size guide",
@@ -58,8 +58,8 @@ export default function SizeGuidePage() {
 
         <p>
           Still unsure?{" "}
-          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
-            Send a message
+          <a href={smsLink()}>
+            Send a text message
           </a>{" "}
           and we will work it out together. See also <Link href="/care">care</Link>.
         </p>

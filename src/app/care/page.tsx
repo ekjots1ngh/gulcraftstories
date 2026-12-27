@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageShell, PageIntro, Prose } from "@/components/Page";
-import { whatsappLink } from "@/lib/site";
+import { smsLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Care",
@@ -52,8 +52,8 @@ export default function CarePage() {
 
         <p>
           Not sure about a particular piece?{" "}
-          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
-            Message me on WhatsApp
+          <a href={smsLink()}>
+            Send me a text message
           </a>{" "}
           and I will tell you.
         </p>
