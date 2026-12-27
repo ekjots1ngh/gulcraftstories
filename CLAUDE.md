@@ -312,7 +312,7 @@ site gutter, a Display title, an optional lead and a 620 px reading column.
 Forms use `.field` inputs with visible labels and an action-link submit.
 `/shipping`, `/returns`, `/international`, `/faq`, `/contact` are **published**
 with the founder's real details (dispatch within a week, 14-day returns, buyer
-pays customs, phone 07466 397162, hand-delivery tiers London £99 / worldwide
+pays customs, phone 07459 552977, hand-delivery tiers London £99 / worldwide
 £5,000, mentioned in one plain paragraph on the delivery page).
 Background on the decisions that were flagged while drafting:
 - **Returns/exchange** is the sensitive one. "One of a kind" is a brand promise,

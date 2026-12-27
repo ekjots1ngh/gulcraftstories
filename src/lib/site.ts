@@ -10,7 +10,7 @@ export const SITE = {
   // The one place the phone number lives. Calls and ordinary text messages
   // only: this number is not on WhatsApp. Written the UK way, as shown on the
   // site; the call and text links are worked out from it.
-  phone: "07466 397162",
+  phone: "07459 552977",
 };
 
 const internationalPhone = `+44${SITE.phone.replace(/\D/g, "").replace(/^0/, "")}`;
