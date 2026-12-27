@@ -41,8 +41,8 @@ export default function ShippingPage() {
         <p>
           For those who want it, a member of the family will bring a piece to
           you in person: £99 within London, £5,000 anywhere else in the world.
-          Choose it at checkout and we will arrange a time and place on
-          WhatsApp.
+          Choose it at checkout and we will arrange a time and place by
+          text message.
         </p>
 
         <h2>Tracking and packaging</h2>

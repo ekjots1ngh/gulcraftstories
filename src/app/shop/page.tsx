@@ -29,7 +29,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
 
   return (
     <main className="flex-1">
-      <div className="mx-auto w-full max-w-[1120px] px-5 pt-6 lg:px-10 lg:pt-10">
+      <div className="mx-auto w-full max-w-[1280px] px-5 pt-6 lg:px-10 lg:pt-10">
         <CollectionGrid products={shown} initialTab={isTab(type) ? type : "all"} />
       </div>
     </main>

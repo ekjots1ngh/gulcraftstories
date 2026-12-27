@@ -13,10 +13,12 @@ import {
   formatMoney,
   isOneOfOne,
   getCollectionSiblings,
+  getProducts,
+  gridOrder,
   mainImageUrl,
 } from "@/lib/catalogue";
 import { getSoldSlugs } from "@/lib/sold";
-import { whatsappLink, instagramDmLink } from "@/lib/site";
+import { SITE, smsLink, instagramDmLink } from "@/lib/site";
 import { offersFor } from "@/lib/offers";
 
 // Re-check sold status (from Stripe) at least once a minute.
@@ -65,6 +67,15 @@ export default async function ProductPage({
     isOneOfOne(p) && soldSlugs.includes(p.slug) ? { ...p, status: "sold" as const } : p,
   );
   const siblings = getCollectionSiblings(product.slug);
+  // Walk the category in the same order as its grid: previous and next piece.
+  const inCategory = gridOrder(
+    getProducts({ type: product.type }).map((p) =>
+      isOneOfOne(p) && soldSlugs.includes(p.slug) ? { ...p, status: "sold" as const } : p,
+    ),
+  );
+  const at = inCategory.findIndex((p) => p.slug === product.slug);
+  const previous = at > 0 ? inCategory[at - 1] : undefined;
+  const next = at >= 0 && at < inCategory.length - 1 ? inCategory[at + 1] : undefined;
   const paragraphs = product.description.split(/\n+/).map((s) => s.trim()).filter(Boolean);
   const price = formatMoney(product.price);
   const offers = offersFor(product.slug);
@@ -88,17 +99,28 @@ export default async function ProductPage({
     },
   };
 
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Pieces", item: `${base}/shop` },
+      { "@type": "ListItem", position: 2, name: typeName(product.type), item: `${base}/shop?type=${product.type}` },
+      { "@type": "ListItem", position: 3, name: product.name, item: `${base}/shop/${product.slug}` },
+    ],
+  };
+
   return (
     <main className="flex-1">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
 
-      <div className="mx-auto w-full max-w-[1120px] px-5 pt-4 lg:px-10 lg:pt-8">
+      <div className="mx-auto w-full max-w-[1280px] px-5 pt-4 lg:px-10 lg:pt-8">
         <Link href={`/shop?type=${product.type}`} className="nav-link t-small text-ink-soft">
           Back to {typeName(product.type).toLowerCase()}
         </Link>
       </div>
 
-      <article className="mx-auto grid w-full max-w-[1120px] gap-8 px-5 pt-4 lg:grid-cols-[55fr_45fr] lg:gap-16 lg:px-10 lg:pt-6">
+      <article className="mx-auto grid w-full max-w-[1280px] gap-8 px-5 pt-4 lg:grid-cols-[55fr_45fr] lg:gap-16 lg:px-10 lg:pt-6">
         <ProductGallery images={product.images} name={product.name} sold={sold} />
 
         <div className="flex flex-col gap-4 lg:pt-2">
@@ -109,7 +131,7 @@ export default async function ProductPage({
           {!sold && <p className="t-small text-ink-soft">{price}</p>}
           <p className="t-small text-ink-soft">{product.materialsList.join(", ")}</p>
 
-          <div className="t-body mt-2 flex max-w-[620px] flex-col gap-4">
+          <div className="t-story mt-2 flex max-w-[620px] flex-col gap-4">
             {paragraphs.map((para, i) => (
               <p key={i}>{para}</p>
             ))}
@@ -167,12 +189,10 @@ export default async function ProductPage({
                 Ask about it on Instagram
               </a>
               <a
-                href={whatsappLink(`Hello, I am asking about ${product.name} on gulcraftstories.com.`)}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={smsLink(`Hello, I am asking about ${product.name} on gulcraftstories.com.`)}
                 className="action-link t-small self-start text-ink-soft"
               >
-                Or send a WhatsApp
+                Or text {SITE.phone}
               </a>
               <p className="t-small mt-2 text-ink-soft">
                 {oneOfOne ? "" : "Choose how many on the payment page, and say which in the note box there. "}
@@ -187,8 +207,27 @@ export default async function ProductPage({
         </div>
       </article>
 
+      {(previous || next) && (
+        <nav aria-label="Previous and next piece" className="mx-auto w-full max-w-[1280px] px-5 pt-12 lg:px-10 lg:pt-16">
+          <div className="flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-brass/40 pt-6">
+            {previous ? (
+              <Link href={`/shop/${previous.slug}`} rel="prev" className="action-link t-small">
+                Previous, {previous.name}
+              </Link>
+            ) : (
+              <span />
+            )}
+            {next && (
+              <Link href={`/shop/${next.slug}`} rel="next" className="action-link t-small">
+                Next, {next.name}
+              </Link>
+            )}
+          </div>
+        </nav>
+      )}
+
       {related.length > 0 && (
-        <section className="mx-auto w-full max-w-[1120px] px-5 pt-16 lg:px-10 lg:pt-24" aria-labelledby="more-pieces">
+        <section className="mx-auto w-full max-w-[1280px] px-5 pt-16 lg:px-10 lg:pt-24" aria-labelledby="more-pieces">
           <FadeIn>
             <div className="flex items-baseline justify-between gap-4">
               <h2 id="more-pieces" className="t-heading">

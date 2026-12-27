@@ -8,7 +8,7 @@ import { cn } from "@/lib/cn";
 export function PageShell({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
     <main className="flex-1">
-      <div className={cn("mx-auto w-full max-w-[1120px] px-5 pt-2 lg:px-10 lg:pt-6", className)}>{children}</div>
+      <div className={cn("mx-auto w-full max-w-[1280px] px-5 pt-2 lg:px-10 lg:pt-6", className)}>{children}</div>
     </main>
   );
 }

@@ -32,7 +32,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
 
   return (
     <main className="flex-1">
-      <article className="mx-auto w-full max-w-[1120px] px-5 pt-2 lg:px-10 lg:pt-6">
+      <article className="mx-auto w-full max-w-[1280px] px-5 pt-2 lg:px-10 lg:pt-6">
         <Link href="/journal" className="nav-link t-small text-ink-soft">
           All stories
         </Link>
@@ -53,7 +53,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       </article>
 
       {related.length > 0 && (
-        <section className="mx-auto w-full max-w-[1120px] px-5 pt-16 lg:px-10 lg:pt-24" aria-labelledby="from-story">
+        <section className="mx-auto w-full max-w-[1280px] px-5 pt-16 lg:px-10 lg:pt-24" aria-labelledby="from-story">
           <h2 id="from-story" className="t-heading">
             {related.length === 1 ? "The piece in this story" : "The pieces in this story"}
           </h2>

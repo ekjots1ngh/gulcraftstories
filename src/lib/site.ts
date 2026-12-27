@@ -1,8 +1,5 @@
-/**
- * Site-wide config. Contact details and the WhatsApp number are read from env
- * where possible so real values are never hard-coded; the fallbacks below are
- * obvious placeholders to replace.
- */
+/** Site-wide config: her name and every contact detail, in one place. */
+
 /** How the maker is named on the home page and About. */
 export const MAKER_NAME = "Guljeet Kaur";
 
@@ -10,14 +7,19 @@ export const SITE = {
   email: "gulcraftstories@gmail.com",
   city: "London",
   instagram: "https://instagram.com/gulcraftstories",
-  // International format, digits only (no "+"). Replace with the real number,
-  // or set NEXT_PUBLIC_WHATSAPP_NUMBER in the environment.
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "447466397162",
-  whatsappMessage: "Hi GulCraftStories, I have a question about a piece.",
+  // The one place the phone number lives. Calls and ordinary text messages
+  // only: this number is not on WhatsApp. Written the UK way, as shown on the
+  // site; the call and text links are worked out from it.
+  phone: "07459 552977",
 };
 
-export const whatsappLink = (message: string = SITE.whatsappMessage) =>
-  `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(message)}`;
+const internationalPhone = `+44${SITE.phone.replace(/\D/g, "").replace(/^0/, "")}`;
+
+/** Opens the phone's own messaging app with the text ready to send. */
+export const smsLink = (message = "Hello, I have a question about a GulCraftStories piece.") =>
+  `sms:${internationalPhone}?&body=${encodeURIComponent(message)}`;
+
+export const telLink = `tel:${internationalPhone}`;
 
 /** Opens an Instagram direct message to the studio (app or web). */
 export const instagramDmLink = () => "https://ig.me/m/gulcraftstories";
