@@ -57,11 +57,15 @@ const nextConfig: NextConfig = {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
   async redirects() {
-    return Object.entries(mergedPieces).map(([from, to]) => ({
-      source: `/shop/${from}`,
-      destination: `/shop/${to}`,
-      permanent: true,
-    }));
+    return [
+      ...Object.entries(mergedPieces).map(([from, to]) => ({
+        source: `/shop/${from}`,
+        destination: `/shop/${to}`,
+        permanent: true,
+      })),
+      // Vouchers are off sale until something can send the buyer their code.
+      { source: "/gift-cards", destination: "/shop?type=gifts", permanent: false },
+    ];
   },
 };
 

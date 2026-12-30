@@ -20,7 +20,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/archive",
     "/bespoke",
     "/journal",
-    "/gift-cards",
     "/size-guide",
     "/care",
     "/shipping",

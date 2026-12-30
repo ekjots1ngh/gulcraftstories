@@ -88,15 +88,6 @@ const FAQS: { q: string; a: React.ReactNode }[] = [
     ),
   },
   {
-    q: "Do you sell gift vouchers?",
-    a: (
-      <>
-        Yes, <Link href="/gift-cards" className="inline-link">digital gift vouchers</Link>{" "}
-        let someone choose their own piece.
-      </>
-    ),
-  },
-  {
     q: "Is paying online safe?",
     a: "Payment is handled by Stripe on its own secure page. We never see or store your card details.",
   },
