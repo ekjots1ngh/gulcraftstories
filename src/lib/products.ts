@@ -99,7 +99,6 @@ export const products: Product[] = [
     images: ["caravan-tales.jpg"],
     sold: false,
     madeOn: "2026-06-01",
-    order: 3,
   },
   {
     id: "patchwork-garden",
@@ -148,7 +147,6 @@ export const products: Product[] = [
     images: ["peacock-hour.jpg"],
     sold: true,
     madeOn: "2026-05-28",
-    order: 4,
   },
   {
     id: "meadow-cascade",
@@ -210,7 +208,7 @@ export const products: Product[] = [
     images: ["marigold-morning.jpg"],
     sold: false,
     madeOn: "2026-05-23",
-    order: 6,
+    order: 4,
   },
   {
     id: "orchard-green",
@@ -247,7 +245,6 @@ export const products: Product[] = [
     images: ["storm-and-ember.jpg"],
     sold: false,
     madeOn: "2026-05-20",
-    order: 7,
   },
   {
     id: "spice-route",
@@ -260,7 +257,6 @@ export const products: Product[] = [
     images: ["spice-route.jpg"],
     sold: false,
     madeOn: "2026-07-05",
-    order: 8,
   },
   {
     id: "kathmandu-line",
@@ -297,6 +293,7 @@ export const products: Product[] = [
     images: ["amber-twilight.jpg"],
     sold: false,
     madeOn: "2026-07-05",
+    order: 9,
   },
   {
     id: "bamboo-grove",
@@ -309,6 +306,7 @@ export const products: Product[] = [
     images: ["bamboo-grove.jpg"],
     sold: false,
     madeOn: "2026-07-05",
+    order: 8,
   },
   {
     id: "posy-page-clips",
@@ -718,6 +716,7 @@ export const products: Product[] = [
     images: ["sky-stones.jpg"],
     sold: false,
     madeOn: "2026-09-13",
+    order: 6,
   },
   {
     id: "tide-pool",
@@ -802,6 +801,7 @@ export const products: Product[] = [
     images: ["two-roads.jpg"],
     sold: false,
     madeOn: "2026-09-13",
+    order: 10,
   },
   {
     id: "parrot-in-the-garden",
@@ -814,6 +814,7 @@ export const products: Product[] = [
     images: ["parrot-in-the-garden.jpg"],
     sold: false,
     madeOn: "2026-09-13",
+    order: 7,
   },
   {
     id: "chevron-sea-set",
@@ -826,6 +827,7 @@ export const products: Product[] = [
     images: ["chevron-sea-set.jpg"],
     sold: false,
     madeOn: "2026-09-13",
+    order: 3,
   },
   // add-piece appends new pieces above this line
 ];

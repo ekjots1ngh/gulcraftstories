@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ProductCard } from "@/components/ProductCard";
 import { PieceImage } from "@/components/PieceImage";
 import { Bead, Pendant, Run, type BeadKind } from "@/components/Beads";
-import { products, withSales, formatMoney, sortProducts } from "@/lib/catalogue";
+import { products, withSales, formatMoney, gridOrder } from "@/lib/catalogue";
 import { getSoldSlugs } from "@/lib/sold";
 import { upcomingMarkets, formatMarketDate } from "@/lib/markets";
 import { SITE, MAKER_NAME } from "@/lib/site";
@@ -30,7 +30,7 @@ const LOOSE: { kind: BeadKind; left: string; top: string; turn: number; wide?: b
 export default async function Home() {
   const soldSlugs = await getSoldSlugs();
   const all = withSales(products, soldSlugs);
-  const live = sortProducts(all, "featured").filter((p) => p.status === "available");
+  const live = gridOrder(all).filter((p) => p.status === "available");
 
   // The opening photograph is part of the story, so it stays even once sold.
   const hero = all.find((p) => p.slug === "bazaar-song") ?? live[0];

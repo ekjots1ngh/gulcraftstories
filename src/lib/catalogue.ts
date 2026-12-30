@@ -241,8 +241,28 @@ export const availableFirst = (list: Product[]): Product[] => [
   ...list.filter((p) => p.status === "sold"),
 ];
 
-/** The order a category's grid shows: featured, then newest, with sold pieces last. */
-export const gridOrder = (list: Product[]): Product[] => availableFirst(sortProducts(list, "featured"));
+const FESTIVE = "Festive ornaments";
+
+/** Christmas pieces take their place from 1 September to 25 December. */
+export const isFestiveSeason = (today = new Date()): boolean => {
+  const day = today.toISOString().slice(5, 10); // MM-DD
+  return day >= "09-01" && day <= "12-25";
+};
+
+/**
+ * The order a category's grid shows: featured, then newest, then Christmas
+ * pieces once Christmas has passed, with sold pieces last.
+ */
+export const gridOrder = (list: Product[], today = new Date()): Product[] => {
+  const sorted = availableFirst(sortProducts(list, "featured"));
+  if (isFestiveSeason(today)) return sorted;
+  const late = (p: Product) => p.status !== "sold" && p.collection === FESTIVE;
+  return [
+    ...sorted.filter((p) => p.status !== "sold" && !late(p)),
+    ...sorted.filter(late),
+    ...sorted.filter((p) => p.status === "sold"),
+  ];
+};
 
 /** Related pieces, prefer the same edit, then same type. */
 export function getRelated(slug: string, limit = 3): Product[] {
