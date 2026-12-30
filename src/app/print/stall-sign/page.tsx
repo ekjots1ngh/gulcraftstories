@@ -53,7 +53,6 @@ export default async function StallSignPage() {
             <div>
               <p className="font-display text-[16pt] text-ink">gulcraftstories.com</p>
               <p className="mt-2 text-[12pt] text-ink-soft">Instagram @gulcraftstories</p>
-              <p className="mt-6 text-[9pt] text-ink-soft">Card payments taken here. Cash welcome too.</p>
             </div>
             <div className="qr shrink-0" aria-hidden dangerouslySetInnerHTML={{ __html: qr }} />
           </div>

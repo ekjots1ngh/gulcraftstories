@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { FadeIn } from "@/components/FadeIn";
-import { upcomingMarkets, pastMarkets, formatMarketDate, mapsLink } from "@/lib/markets";
+import { upcomingMarkets, pastMarkets, formatMarketDate, formatPastDate, mapsLink } from "@/lib/markets";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -108,7 +108,7 @@ export default function MarketsPage() {
             <ul className="t-small mt-4 flex max-w-[620px] flex-col gap-2 text-ink-soft">
               {past.map((m) => (
                 <li key={`${m.name}-${m.date}`}>
-                  {m.name}, {m.area}. {formatMarketDate(m.date)}.
+                  {m.name}, {m.area}. {formatPastDate(m.date)}.
                 </li>
               ))}
             </ul>
