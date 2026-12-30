@@ -131,7 +131,7 @@ There are no buttons. Actions are text links.
 - **Markets**: driven by `src/lib/markets.ts` (name, area, date, time, optional
   note). Upcoming first, past greyed below. Adding a date is one line.
 - **Footer** (green): Instagram, email, delivery and returns, the retired pages
-  (edits, journal, archive, care, size guide, gift vouchers) as a quiet list,
+  (edits, journal, archive, care, size guide) as a quiet list,
   one line of copyright. No badges.
 
 ## 7. Copy

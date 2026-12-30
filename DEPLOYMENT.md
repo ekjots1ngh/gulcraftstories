@@ -65,7 +65,6 @@ With the `sk_test_…` key deployed:
    the amount and email, and the **cart should clear**.
 4. Test the **cancel** flow: start checkout, click Stripe's back arrow → you return
    to **`/cart`** with a "nothing was charged" notice.
-5. Test a **gift voucher** at `/gift-cards` the same way.
 6. Verify in **Stripe Dashboard → (Test mode) → Payments** that the test payments appear.
 
 If the site ever shows "Checkout isn't connected yet", the `STRIPE_SECRET_KEY`
@@ -145,7 +144,7 @@ auto-deploys to production, and every other branch gets a preview URL. No manual
 
 - [ ] Merged to `main`; Vercel/Netlify project connected.
 - [ ] `STRIPE_SECRET_KEY` set in host (test key first) — **not** in the repo.
-- [ ] Test-mode checkout + gift voucher succeed; cart clears; cancel returns to cart.
+- [ ] Test-mode checkout succeeds; cancel returns to the piece.
 - [ ] Shipping & tax configured in Stripe.
 - [ ] Custom domain added; `NEXT_PUBLIC_SITE_URL` set; HTTPS active.
 - [ ] Switched to `sk_live_…`; one real purchase tested + refunded.

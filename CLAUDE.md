@@ -116,7 +116,7 @@ Home · /shop (tabs: All · Necklaces · Earrings · Bracelets and rings · Croc
 → /shop/[slug] (Buy this piece → Stripe hosted Checkout, no basket) · /about · /markets
 Header: Necklaces · Earrings · Bracelets · Crochet · Clay · Gifts · About · Markets · Instagram
 Footer (green): contact (Instagram, text, email) · Pieces · Her (About, Markets, Bespoke,
-Contact) · Help (delivery, returns, international, FAQ, care, size guide, vouchers)
+Contact) · Help (delivery, returns, international, FAQ, care, size guide)
 · Elsewhere (the edits, journal, archive: retired from the nav, still reachable)
 ```
 
@@ -194,7 +194,8 @@ metal, textile & thread). `/shop` filters on any combination via `?type=`,
 `ProductCard` (client) is the only card: the photo in a 4:5 frame (uncropped,
 `fit="contain"`, transparent padding), the second photo fading in on hover if there
 is one, then the name and a regular-weight price; sold pieces fade to 55% and
-say "Sold" in clay. Every grid on the site (shop, home, edits, archive,
+say "Sold" in clay. `gridOrder` puts Christmas pieces ("Festive ornaments") last from 26 December to
+31 August. Every grid on the site (shop, home, edits, archive,
 related pieces, journal posts) is the same two-column, three-on-desktop list
 of `ProductCard`s. There are no filters, sort controls, badges or quick view.
 
@@ -304,16 +305,14 @@ UK/international in GBP.)
 `NEXT_PUBLIC_FORMSPREE_CONTACT` and `NEXT_PUBLIC_FORMSPREE_BESPOKE` (the forms; without
 them the forms open the visitor's email app instead).
 
-### Gift vouchers
-`/gift-cards` sells digital vouchers (£25/£50/£75/£100) via Stripe hosted
-Checkout. `POST /api/gift-card` validates the amount server-side against
-`GIFT_DENOMINATIONS` (in `src/lib/site.ts`) and creates a session; the code is
-issued at fulfilment (webhook) and emailed. Same graceful "not configured" path
-as the main checkout when keys are unset.
+### Gift vouchers (off sale)
+The page took payment but nothing sent the buyer a code, so vouchers were
+removed in December 2026 and `/gift-cards` redirects to the little gifts tab.
+Do not bring them back without a working way to issue and redeem a code.
 
 ### Support pages
 All text pages (`/shipping`, `/returns`, `/international`, `/faq`, `/contact`,
-`/care`, `/size-guide`, `/gift-cards`, `/bespoke`, `/privacy`, the journal)
+`/care`, `/size-guide`, `/bespoke`, `/privacy`, the journal)
 share `PageShell` / `PageIntro` / `Prose` from `src/components/Page.tsx`: the
 site gutter, a Display title, an optional lead and a 620 px reading column.
 Forms use `.field` inputs with visible labels and an action-link submit.
@@ -419,13 +418,12 @@ src/
     edit/         /edit/[slug] immersive curated-edit pages (Gulzar … Saanjh)
     archive/      /archive portfolio of sold pieces
     wishlist/     /wishlist (redirects to /shop)
-    gift-cards/   /gift-cards voucher purchase
     size-guide/   /size-guide · care/ care guide (per material)
     cart/         /cart page
     journal/      /journal index and /journal/[slug] post (markdown)
     checkout/     /checkout/success confirmation page
     shipping/ returns/ international/ faq/ contact/   support pages (DRAFTS)
-    api/          /api/checkout · /api/gift-card (Stripe) · /api/stripe/webhook
+    api/          /api/checkout · /api/sold (Stripe) · /api/stripe/webhook
   components/      reusable UI primitives + sections
   lib/            products, cart, journal, edits, stripe, sold, currency, site (config)
 content/journal/  *.md story posts (frontmatter + body) — add files to publish
